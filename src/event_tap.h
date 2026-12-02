@@ -21,5 +21,6 @@ typedef EVENT_TAP_CALLBACK(event_tap_callback);
 bool event_tap_enabled(struct event_tap *event_tap);
 bool event_tap_begin(struct event_tap *event_tap, event_tap_callback *callback);
 void event_tap_end(struct event_tap *event_tap);
+void event_tap_restart(struct event_tap *event_tap, event_tap_callback *callback);
 
 #endif

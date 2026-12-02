@@ -37,3 +37,20 @@ void event_tap_end(struct event_tap *event_tap)
         event_tap->handle = NULL;
     }
 }
+
+void event_tap_restart(struct event_tap *event_tap, event_tap_callback *callback)
+{
+    if (event_tap->handle) {
+        if (event_tap->runloop_source) {
+            CFRunLoopRemoveSource(CFRunLoopGetMain(), event_tap->runloop_source, kCFRunLoopCommonModes);
+            CFRelease(event_tap->runloop_source);
+            event_tap->runloop_source = NULL;
+        }
+
+        CFMachPortInvalidate(event_tap->handle);
+        CFRelease(event_tap->handle);
+        event_tap->handle = NULL;
+    }
+
+    event_tap_begin(event_tap, callback);
+}

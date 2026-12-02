@@ -136,7 +136,7 @@ static EVENT_TAP_CALLBACK(key_observer_handler)
     case kCGEventTapDisabledByUserInput: {
         debug("skhd: restarting event-tap\n");
         struct event_tap *event_tap = (struct event_tap *) reference;
-        CGEventTapEnable(event_tap->handle, 1);
+        event_tap_restart(event_tap, key_observer_handler);
     } break;
     case kCGEventKeyDown:
     case kCGEventFlagsChanged: {
@@ -166,7 +166,7 @@ static EVENT_TAP_CALLBACK(key_handler)
     case kCGEventTapDisabledByUserInput: {
         debug("skhd: restarting event-tap\n");
         struct event_tap *event_tap = (struct event_tap *) reference;
-        CGEventTapEnable(event_tap->handle, 1);
+        event_tap_restart(event_tap, key_handler);
     } break;
     case kCGEventKeyDown: {
         if (table_find(&blacklst, carbon.process_name)) return event;
